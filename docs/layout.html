@@ -1,0 +1,139 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Adv360 Keymap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: header + layer tabs + split keyboard (two hands, thumb clusters beneath), legend below */
+:root{
+  --bg:#eceae6; --panel:#f6f5f2; --ink:#1d2327; --muted:#6a7177; --line:#cfccc5;
+  --cap:#fbfaf8; --cap-edge:#c9c5bc; --cap-dim:#e4e1db; --accent:#d9480f; --accent-soft:#fbe3d6;
+  --mod:#1f6f8b; --mod-soft:#d6ebf2; --boot:#b02a37; --boot-soft:#f6d9dc;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --k:clamp(38px,5.6vw,64px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14181b; --panel:#1b2023; --ink:#e8e6e1; --muted:#929aa0; --line:#2e353a;
+  --cap:#2a3236; --cap-edge:#11161a; --cap-dim:#20272b; --accent:#ff8a4c; --accent-soft:#4a2a18;
+  --mod:#5cc0dd; --mod-soft:#173a46; --boot:#ff6b78; --boot-soft:#4a1d23; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181b; --panel:#1b2023; --ink:#e8e6e1; --muted:#929aa0; --line:#2e353a;
+  --cap:#2a3236; --cap-edge:#11161a; --cap-dim:#20272b; --accent:#ff8a4c; --accent-soft:#4a2a18;
+  --mod:#5cc0dd; --mod-soft:#173a46; --boot:#ff6b78; --boot-soft:#4a1d23; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.2rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg button{font:500 .85rem var(--body);color:var(--muted);background:none;border:0;border-radius:7px;padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 18px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 44px}
+.hand{display:flex;flex-direction:column;gap:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(7,var(--k));grid-auto-rows:var(--k);gap:5px}
+.thumb{display:grid;grid-template-columns:repeat(3,var(--k));grid-auto-rows:calc(var(--k)*1.15);gap:5px}
+.hand.l .thumb{align-self:flex-end}.hand.r .thumb{align-self:flex-start}
+.key{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--cap);border:1px solid var(--cap-edge);border-bottom-width:3px;border-radius:7px;
+  font:600 clamp(.8rem,1.5vw,1.05rem) var(--mono);color:var(--ink);min-width:0;overflow:hidden;line-height:1.1;text-align:center}
+.key small{font:400 .56rem var(--mono);color:var(--muted);margin-top:2px}
+.key.none{background:transparent;border-style:dashed;border-bottom-width:1px;opacity:.5}
+.key.trans{background:var(--cap-dim);color:var(--muted);font-weight:400}
+.key.hrm small{color:var(--mod)}
+.key.mo2,.key.mo3,.key.tog,.key.lt,.key.boot{font-size:.62rem}
+.key.mo2{background:var(--mod-soft);border-color:var(--mod);color:var(--mod)}
+.key.mo3{background:var(--cap-dim);color:var(--muted)}
+.key.boot{background:var(--boot-soft);border-color:var(--boot);color:var(--boot)}
+.key.tog{background:var(--mod-soft);border-color:var(--mod);color:var(--mod)}
+.key.lt small{color:var(--mod)}
+.key.sym small{color:var(--accent);font-size:.85rem;font-weight:600;margin-top:1px}
+.key.sys{font-size:.62rem;color:var(--muted)}
+.key.chg{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:.85rem}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid var(--cap-edge);background:var(--cap);display:inline-block}
+.sw.c{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
+.sw.f{background:var(--mod-soft);border-color:var(--mod)}.sw.b{background:var(--boot-soft);border-color:var(--boot)}.sw.t{background:var(--cap-dim)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.note h2{font:700 .95rem var(--display);margin:0 0 4px}.note p{margin:0;color:var(--muted);font-size:.88rem}
+.note code{font-family:var(--mono);color:var(--ink)}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Adv360 Pro: mapa de capas</h1>
+    <p class="sub">Disposición de símbolos estilo Real Programmers Dvorak: cada apertura queda en el mismo dedo que su cierre, en la mano contraria. Muestra el keymap original y el actual.</p>
+  </header>
+  <div class="bar">
+    <div class="seg" id="layers" role="group" aria-label="Capa"></div>
+    <div class="seg" id="ver" role="group" aria-label="Versión">
+      <button data-v="antes" aria-pressed="false">Antes</button><button data-v="ahora" aria-pressed="true">Ahora</button>
+    </div>
+  </div>
+  <div class="board" id="board" aria-live="polite"></div>
+  <div class="legend">
+    <span><i class="sw c"></i>Tecla cambiada</span>
+    <span><i class="sw f"></i>Capa F / juego</span>
+    <span><i class="sw b"></i>Bootloader</span>
+    <span><i class="sw t"></i>▽ pasa a la capa de abajo</span>
+    <span>Letra pequeña azul: al mantener (homerow)</span><span>Símbolo naranja: sale con Shift</span>
+  </div>
+  <div class="notes">
+    <div class="note"><h2>Capa 0 (Base)</h2><p>Números directos. Con Shift salen los símbolos estilo Primeagen: <code>% + [ { ( &amp;</code> a la izquierda y <code>^ ) } ] * !</code> a la derecha, cada pareja en el mismo dedo. Shift+<code>~</code> da <code>`</code>.</p></div>
+    <div class="note"><h2>Capa 2 (Fn)</h2><p>Última fila, primera tecla desde el exterior (<code>mo 2</code>): F1–F12, flechas y atajos de navegador.</p></div>
+    <div class="note"><h2>Capa 3 (Mod)</h2><p>Segunda tecla de la última fila (<code>mo 3</code>). Contiene el <code>bootloader</code> en la fila 2, junto al interior de cada mano.</p></div>
+    <div class="note"><h2>Capa 4 (juego)</h2><p>Sin homerow, con los mismos números y símbolos con Shift que la base. Enter y ⌘ son teclas normales; la capa 1 quedó reservada.</p></div>
+    <div class="note"><h2>Pulgares</h2><p>Los clusters de pulgar están dibujados de forma aproximada; las teclas y su orden salen del keymap.</p></div>
+  </div>
+</div>
+<script>
+const DATA={"antes": [[[{"t": "$"}, {"t": "1"}, {"t": "2"}, {"t": "3"}, {"t": "4"}, {"t": "5"}, {"t": "↹ Juego", "k": "tog"}, {"t": "Capa 3", "k": "mo3"}, {"t": "="}, {"t": "6"}, {"t": "7"}, {"t": "8"}, {"t": "9"}, {"t": "0"}], [{"t": "Tab"}, {"t": "Q"}, {"t": "W"}, {"t": "E"}, {"t": "R"}, {"t": "T"}, {"t": "|"}, {"t": "@"}, {"t": "Y"}, {"t": "U"}, {"t": "I"}, {"t": "O"}, {"t": "P"}, {"t": "\\"}], [{"t": "Esc", "h": "2× Caps"}, {"t": "A", "h": "⌘", "k": "hrm"}, {"t": "S", "h": "Alt", "k": "hrm"}, {"t": "D", "h": "Ctrl", "k": "hrm"}, {"t": "F", "h": "⇧", "k": "hrm"}, {"t": "G"}, {"t": "~"}, {"t": "Vol−"}, {"t": "PrtSc"}, {"t": "Del"}, {"t": "Out", "k": "sys"}, {"t": "#"}, {"t": "H"}, {"t": "J", "h": "⇧", "k": "hrm"}, {"t": "K", "h": "Ctrl", "k": "hrm"}, {"t": "L", "h": "Alt", "k": "hrm"}, {"t": ";", "h": "⌘", "k": "hrm"}, {"t": "'"}], [{"t": "⇧", "h": "sticky"}, {"t": "Z"}, {"t": "X"}, {"t": "C"}, {"t": "V"}, {"t": "B"}, {"t": "Ctrl"}, {"t": "Ctrl"}, {"t": "N"}, {"t": "M"}, {"t": ","}, {"t": "."}, {"t": "/"}, {"t": "⇧", "h": "sticky"}], [{"t": "Capa 2", "k": "mo2"}, {"t": "Capa 3", "k": "mo3"}, {"t": "Caps"}, {"t": "←"}, {"t": "→"}, {"t": "⌫"}, {"t": "⌘", "h": "Capa 1", "k": "lt"}, {"t": "Alt"}, {"t": "Alt"}, {"t": "Enter", "h": "Capa 1", "k": "lt"}, {"t": "Space"}, {"t": "↑"}, {"t": "↓"}, {"t": "-"}, {"t": "Capa 3", "k": "mo3"}, {"t": "Capa 2", "k": "mo2"}]], [[{"t": "$"}, {"t": "+"}, {"t": "["}, {"t": "{"}, {"t": "("}, {"t": "&"}, {"t": "▽", "k": "trans"}, {"t": "Capa 3", "k": "mo3"}, {"t": "="}, {"t": ")"}, {"t": "}"}, {"t": "]"}, {"t": "*"}, {"t": "!"}], [{"t": "Tab"}, {"t": "Q"}, {"t": "W"}, {"t": "E"}, {"t": "R"}, {"t": "T"}, {"t": "|"}, {"t": "@"}, {"t": "Y"}, {"t": "U"}, {"t": "I"}, {"t": "O"}, {"t": "P"}, {"t": "\\"}], [{"t": "Esc"}, {"t": "A"}, {"t": "S"}, {"t": "D"}, {"t": "F"}, {"t": "G"}, {"t": "~"}, {"t": "▽", "k": "trans"}, {"t": "PrtSc"}, {"t": "Del"}, {"t": "Out", "k": "sys"}, {"t": "#"}, {"t": "H"}, {"t": "J"}, {"t": "K"}, {"t": "L"}, {"t": ";"}, {"t": "'"}], [{"t": "⇧"}, {"t": "Z"}, {"t": "X"}, {"t": "C"}, {"t": "V"}, {"t": "B"}, {"t": "Ctrl"}, {"t": "Ctrl"}, {"t": "N"}, {"t": "M"}, {"t": ","}, {"t": "."}, {"t": "/"}, {"t": "⇧"}], [{"t": "Capa 2", "k": "mo2"}, {"t": "Capa 3", "k": "mo3"}, {"t": "▽", "k": "trans"}, {"t": "←"}, {"t": "→"}, {"t": "⌫"}, {"t": "⌘"}, {"t": "Alt"}, {"t": "Alt"}, {"t": "Enter", "h": "Capa 1", "k": "lt"}, {"t": "Space"}, {"t": "↓"}, {"t": "↑"}, {"t": "["}, {"t": "Capa 3", "k": "mo3"}, {"t": "Capa 2", "k": "mo2"}]], [[{"t": "F1"}, {"t": "F2"}, {"t": "F3"}, {"t": "F4"}, {"t": "F5"}, {"t": "F6"}, {"t": "Tog 1", "k": "tog"}, {"t": "Capa 3", "k": "mo3"}, {"t": "F7"}, {"t": "F8"}, {"t": "F9"}, {"t": "F10"}, {"t": "F11"}, {"t": "F12"}], [{"t": "▽", "k": "trans"}, {"t": "!"}, {"t": "@"}, {"t": "{"}, {"t": "}"}, {"t": "|"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "‹Tab"}, {"t": "Cerrar"}, {"t": "Nueva"}, {"t": "Tab›"}, {"t": "*"}, {"t": "▽", "k": "trans"}], [{"t": "-"}, {"t": "&"}, {"t": "$"}, {"t": "("}, {"t": ")"}, {"t": "`"}, {"t": "", "k": "none"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "", "k": "none"}, {"t": "←"}, {"t": "↓"}, {"t": "↑"}, {"t": "→"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}], [{"t": "▽", "k": "trans"}, {"t": "#"}, {"t": "^"}, {"t": "["}, {"t": "]"}, {"t": "~"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "_"}, {"t": "-"}, {"t": "="}, {"t": "%"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}], [{"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}]], [[{"t": "", "k": "none"}, {"t": "BT 0", "k": "sys"}, {"t": "BT 1", "k": "sys"}, {"t": "BT 2", "k": "sys"}, {"t": "BT 3", "k": "sys"}, {"t": "BT 4", "k": "sys"}, {"t": "", "k": "none"}, {"t": "▽", "k": "trans"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}], [{"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "BOOT", "k": "boot"}, {"t": "BOOT", "k": "boot"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}], [{"t": "Studio", "k": "sys"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "BT BT_CLR", "k": "sys"}, {"t": "", "k": "none"}, {"t": "Bat", "k": "sys"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}], [{"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "Ver", "k": "sys"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}], [{"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "BL TOG", "k": "sys"}, {"t": "RGB", "k": "sys"}, {"t": "BL INC", "k": "sys"}, {"t": "BL DEC", "k": "sys"}, {"t": "", "k": "none"}]], [[{"t": "="}, {"t": "1"}, {"t": "2"}, {"t": "3"}, {"t": "4"}, {"t": "5"}, {"t": "↹ Juego", "k": "tog"}, {"t": "Capa 3", "k": "mo3"}, {"t": "6"}, {"t": "7"}, {"t": "8"}, {"t": "9"}, {"t": "0"}, {"t": "-"}], [{"t": "Tab"}, {"t": "Q"}, {"t": "W"}, {"t": "E"}, {"t": "R"}, {"t": "T"}, {"t": "|"}, {"t": "@"}, {"t": "Y"}, {"t": "U"}, {"t": "I"}, {"t": "O"}, {"t": "P"}, {"t": "\\"}], [{"t": "Esc"}, {"t": "A"}, {"t": "S"}, {"t": "D"}, {"t": "F"}, {"t": "G"}, {"t": "~"}, {"t": "▽", "k": "trans"}, {"t": "PrtSc"}, {"t": "Del"}, {"t": "▽", "k": "trans"}, {"t": "#"}, {"t": "H"}, {"t": "J"}, {"t": "K"}, {"t": "L"}, {"t": ";"}, {"t": "'"}], [{"t": "⇧"}, {"t": "Z"}, {"t": "X"}, {"t": "C"}, {"t": "V"}, {"t": "B"}, {"t": "Ctrl"}, {"t": "Ctrl"}, {"t": "N"}, {"t": "M"}, {"t": ","}, {"t": "."}, {"t": "/"}, {"t": "⇧"}], [{"t": "Capa 2", "k": "mo2"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "←"}, {"t": "→"}, {"t": "⌫"}, {"t": "⌘"}, {"t": "Alt"}, {"t": "Alt"}, {"t": "Enter", "h": "Capa 1", "k": "lt"}, {"t": "Space"}, {"t": "↓"}, {"t": "↑"}, {"t": "["}, {"t": "]"}, {"t": "Capa 2", "k": "mo2"}]]], "ahora": [[[{"t": "$", "h": "%", "k": "sym"}, {"t": "1", "h": "+", "k": "sym"}, {"t": "2", "h": "[", "k": "sym"}, {"t": "3", "h": "{", "k": "sym"}, {"t": "4", "h": "(", "k": "sym"}, {"t": "5", "h": "&", "k": "sym"}, {"t": "↹ Juego", "k": "tog"}, {"t": "Capa 3", "k": "mo3"}, {"t": "=", "h": "^", "k": "sym"}, {"t": "6", "h": ")", "k": "sym"}, {"t": "7", "h": "}", "k": "sym"}, {"t": "8", "h": "]", "k": "sym"}, {"t": "9", "h": "*", "k": "sym"}, {"t": "0", "h": "!", "k": "sym"}], [{"t": "Tab"}, {"t": "Q"}, {"t": "W"}, {"t": "E"}, {"t": "R"}, {"t": "T"}, {"t": "|"}, {"t": "\\"}, {"t": "Y"}, {"t": "U"}, {"t": "I"}, {"t": "O"}, {"t": "P"}, {"t": "@"}], [{"t": "Esc", "h": "2× Caps"}, {"t": "A", "h": "⌘", "k": "hrm"}, {"t": "S", "h": "Alt", "k": "hrm"}, {"t": "D", "h": "Ctrl", "k": "hrm"}, {"t": "F", "h": "⇧", "k": "hrm"}, {"t": "G"}, {"t": "~", "h": "`", "k": "sym"}, {"t": "Vol−"}, {"t": "PrtSc"}, {"t": "Del"}, {"t": "Out", "k": "sys"}, {"t": "#"}, {"t": "H"}, {"t": "J", "h": "⇧", "k": "hrm"}, {"t": "K", "h": "Ctrl", "k": "hrm"}, {"t": "L", "h": "Alt", "k": "hrm"}, {"t": ";", "h": "⌘", "k": "hrm"}, {"t": "'"}], [{"t": "⇧", "h": "sticky"}, {"t": "Z"}, {"t": "X"}, {"t": "C"}, {"t": "V"}, {"t": "B"}, {"t": "Ctrl"}, {"t": "Ctrl"}, {"t": "N"}, {"t": "M"}, {"t": ","}, {"t": "."}, {"t": "/"}, {"t": "⇧", "h": "sticky"}], [{"t": "Capa 2", "k": "mo2"}, {"t": "Capa 3", "k": "mo3"}, {"t": "Caps"}, {"t": "←"}, {"t": "→"}, {"t": "⌫"}, {"t": "⌘"}, {"t": "Alt"}, {"t": "Alt"}, {"t": "Enter"}, {"t": "Space"}, {"t": "↑"}, {"t": "↓"}, {"t": "-"}, {"t": "Capa 3", "k": "mo3"}, {"t": "Capa 2", "k": "mo2"}]], [[{"t": "$"}, {"t": "+"}, {"t": "["}, {"t": "{"}, {"t": "("}, {"t": "&"}, {"t": "▽", "k": "trans"}, {"t": "Capa 3", "k": "mo3"}, {"t": "="}, {"t": ")"}, {"t": "}"}, {"t": "]"}, {"t": "*"}, {"t": "!"}], [{"t": "Tab"}, {"t": ";"}, {"t": "<"}, {"t": "\""}, {"t": "`"}, {"t": "^"}, {"t": "|"}, {"t": "\\"}, {"t": "%"}, {"t": "~"}, {"t": "'"}, {"t": ">"}, {"t": ":"}, {"t": "@"}], [{"t": "Esc"}, {"t": "-"}, {"t": "/"}, {"t": ","}, {"t": "."}, {"t": "?"}, {"t": "_"}, {"t": "▽", "k": "trans"}, {"t": "PrtSc"}, {"t": "Del"}, {"t": "Out", "k": "sys"}, {"t": "#"}, {"t": "H"}, {"t": "J"}, {"t": "K"}, {"t": "L"}, {"t": ";"}, {"t": "'"}], [{"t": "⇧"}, {"t": "Z"}, {"t": "X"}, {"t": "C"}, {"t": "V"}, {"t": "B"}, {"t": "Ctrl"}, {"t": "Ctrl"}, {"t": "N"}, {"t": "M"}, {"t": ","}, {"t": "."}, {"t": "/"}, {"t": "⇧"}], [{"t": "Capa 2", "k": "mo2"}, {"t": "Capa 3", "k": "mo3"}, {"t": "▽", "k": "trans"}, {"t": "←"}, {"t": "→"}, {"t": "⌫"}, {"t": "⌘"}, {"t": "Alt"}, {"t": "Alt"}, {"t": "Enter"}, {"t": "Space"}, {"t": "↓"}, {"t": "↑"}, {"t": "["}, {"t": "Capa 3", "k": "mo3"}, {"t": "Capa 2", "k": "mo2"}]], [[{"t": "F1"}, {"t": "F2"}, {"t": "F3"}, {"t": "F4"}, {"t": "F5"}, {"t": "F6"}, {"t": "", "k": "none"}, {"t": "Capa 3", "k": "mo3"}, {"t": "F7"}, {"t": "F8"}, {"t": "F9"}, {"t": "F10"}, {"t": "F11"}, {"t": "F12"}], [{"t": "▽", "k": "trans"}, {"t": "!"}, {"t": "@"}, {"t": "#"}, {"t": "$"}, {"t": "~"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "‹Tab"}, {"t": "Cerrar"}, {"t": "Nueva"}, {"t": "Tab›"}, {"t": "*"}, {"t": "▽", "k": "trans"}], [{"t": "-"}, {"t": "^"}, {"t": "%"}, {"t": "_"}, {"t": "|"}, {"t": "`"}, {"t": "", "k": "none"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "", "k": "none"}, {"t": "←"}, {"t": "↓"}, {"t": "↑"}, {"t": "→"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}], [{"t": "▽", "k": "trans"}, {"t": "<"}, {"t": "["}, {"t": "{"}, {"t": "("}, {"t": "&"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "="}, {"t": ")"}, {"t": "}"}, {"t": "]"}, {"t": ">"}, {"t": "▽", "k": "trans"}], [{"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}]], [[{"t": "", "k": "none"}, {"t": "BT 0", "k": "sys"}, {"t": "BT 1", "k": "sys"}, {"t": "BT 2", "k": "sys"}, {"t": "BT 3", "k": "sys"}, {"t": "BT 4", "k": "sys"}, {"t": "", "k": "none"}, {"t": "▽", "k": "trans"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}], [{"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "BOOT", "k": "boot"}, {"t": "BOOT", "k": "boot"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}], [{"t": "Studio", "k": "sys"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "BT BT_CLR", "k": "sys"}, {"t": "", "k": "none"}, {"t": "Bat", "k": "sys"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}], [{"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "Ver", "k": "sys"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}], [{"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "", "k": "none"}, {"t": "BL TOG", "k": "sys"}, {"t": "RGB", "k": "sys"}, {"t": "BL INC", "k": "sys"}, {"t": "BL DEC", "k": "sys"}, {"t": "", "k": "none"}]], [[{"t": "$", "h": "%", "k": "sym"}, {"t": "1", "h": "+", "k": "sym"}, {"t": "2", "h": "[", "k": "sym"}, {"t": "3", "h": "{", "k": "sym"}, {"t": "4", "h": "(", "k": "sym"}, {"t": "5", "h": "&", "k": "sym"}, {"t": "↹ Juego", "k": "tog"}, {"t": "Capa 3", "k": "mo3"}, {"t": "=", "h": "^", "k": "sym"}, {"t": "6", "h": ")", "k": "sym"}, {"t": "7", "h": "}", "k": "sym"}, {"t": "8", "h": "]", "k": "sym"}, {"t": "9", "h": "*", "k": "sym"}, {"t": "0", "h": "!", "k": "sym"}], [{"t": "Tab"}, {"t": "Q"}, {"t": "W"}, {"t": "E"}, {"t": "R"}, {"t": "T"}, {"t": "|"}, {"t": "\\"}, {"t": "Y"}, {"t": "U"}, {"t": "I"}, {"t": "O"}, {"t": "P"}, {"t": "@"}], [{"t": "Esc"}, {"t": "A"}, {"t": "S"}, {"t": "D"}, {"t": "F"}, {"t": "G"}, {"t": "~", "h": "`", "k": "sym"}, {"t": "▽", "k": "trans"}, {"t": "PrtSc"}, {"t": "Del"}, {"t": "▽", "k": "trans"}, {"t": "#"}, {"t": "H"}, {"t": "J"}, {"t": "K"}, {"t": "L"}, {"t": ";"}, {"t": "'"}], [{"t": "⇧"}, {"t": "Z"}, {"t": "X"}, {"t": "C"}, {"t": "V"}, {"t": "B"}, {"t": "Ctrl"}, {"t": "Ctrl"}, {"t": "N"}, {"t": "M"}, {"t": ","}, {"t": "."}, {"t": "/"}, {"t": "⇧"}], [{"t": "Capa 2", "k": "mo2"}, {"t": "▽", "k": "trans"}, {"t": "▽", "k": "trans"}, {"t": "←"}, {"t": "→"}, {"t": "⌫"}, {"t": "⌘"}, {"t": "Alt"}, {"t": "Alt"}, {"t": "Enter"}, {"t": "Space"}, {"t": "↓"}, {"t": "↑"}, {"t": "["}, {"t": "]"}, {"t": "Capa 2", "k": "mo2"}]]]};
+const NAMES=['0 Base','1 Kp (reservada)','2 Fn','3 Mod','4 Red (juego)'];
+let layer=0,ver='ahora';
+try{layer=+localStorage.getItem('l')||0}catch(e){}
+const lay=document.getElementById('layers'),board=document.getElementById('board');
+NAMES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{layer=i;try{localStorage.setItem('l',i)}catch(e){}draw()};lay.append(b)});
+document.querySelectorAll('#ver button').forEach(b=>b.onclick=()=>{ver=b.dataset.v;draw()});
+function keyEl(k,pos,chg){
+  const d=document.createElement('div');d.className='key '+(k.k||'')+(chg?' chg':'');d.tabIndex=0;
+  d.style.gridColumn=pos[0];d.style.gridRow=pos[1];
+  d.textContent=k.t;if(k.h){const s=document.createElement('small');s.textContent=k.h;d.append(s)}
+  return d}
+function hand(rows,side,chg){
+  const L=side==='l',h=document.createElement('div');h.className='hand '+side;
+  const g=document.createElement('div');g.className='grid';
+  const th=document.createElement('div');th.className='thumb';
+  // rows: r0,r1 14 keys; r2 18; r3 14; r4 16
+  const sl=(r,a,b)=>rows[r].slice(a,b);
+  const idx=[[0,7,7,14],[0,7,7,14],[0,7,11,18],[0,6,8,14],[0,5,11,16]];
+  const left=[sl(0,0,7),sl(1,0,7),sl(2,0,7),sl(3,0,6),sl(4,0,5)];
+  const right=[sl(0,7,14),sl(1,7,14),sl(2,11,18),sl(3,8,14),sl(4,11,16)];
+  const cmp=(r,a,i)=>chg(r,a+i);
+  const base=L?left:right;
+  const off=L?[0,0,0,0,0]:[0,0,0,1,2];
+  const start=L?[0,0,0,0,0]:[0,0,4,2,6]; // not used
+  const startIdx=L?[0,0,0,0,0]:[7,7,11,8,11];
+  base.forEach((r,ri)=>r.forEach((k,i)=>{
+    const col=(L?i:i+off[ri])+1;
+    g.append(keyEl(k,[col,ri+1],chg(ri,startIdx[ri]+i)))}));
+  // thumbs
+  const tl=[[rows[2].slice(7,9),7,2],[rows[3].slice(6,7),6,3],[rows[4].slice(5,8),5,4]];
+  const tr=[[rows[2].slice(9,11),9,2],[rows[3].slice(7,8),7,3],[rows[4].slice(8,11),8,4]];
+  const T=L?tl:tr;
+  T.forEach(([ks,s,ri],ti)=>ks.forEach((k,i)=>{
+    let col;
+    if(L){col=ti===0?2+i:ti===1?3:1+i} else {col=ti===0?1+i:ti===1?1:1+i}
+    th.append(keyEl(k,[col,ti+1],chg(ri,s+i)))}));
+  h.append(g,th);return h}
+function draw(){
+  [...lay.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===layer));
+  document.querySelectorAll('#ver button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ver));
+  const rows=DATA[ver][layer],prev=DATA.antes[layer];
+  const chg=(r,i)=>ver==='ahora'&&JSON.stringify(rows[r][i])!==JSON.stringify(prev[r][i]);
+  board.replaceChildren(hand(rows,'l',chg),hand(rows,'r',chg));
+}
+draw();
+</script>
+
+</body></html>
